@@ -21,13 +21,13 @@ export function Stack({ locale, index }: { locale: Locale; index: string }) {
 
   return (
     <Panel id={SECTION_IDS.stack} index={index} title={d.stack.title} meta={d.stack.meta} bodyClassName="">
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-4 grid grid-cols-1 border-t border-line sm:grid-cols-2 xl:grid-cols-4">
         {skillGroups.map((group, i) => (
           <div
             key={i}
-            className={`border-line p-4 sm:p-6 ${i > 0 ? "border-t sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i >= 2 ? "sm:border-t xl:border-t-0" : ""} ${i > 0 ? "xl:border-l" : ""}`}
+            className={`border-line p-5 sm:p-7 ${i > 0 ? "border-t sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i >= 2 ? "sm:border-t xl:border-t-0" : ""} ${i > 0 ? "xl:border-l" : ""}`}
           >
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{t(group.title, locale)}</h3>
+            <h3 className="text-sm font-semibold text-accent-ink">{t(group.title, locale)}</h3>
             <ul className="mt-4 space-y-3.5">
               {group.items.map((item) => {
                 const systems = usedIn(item.name, projects);
@@ -39,13 +39,13 @@ export function Stack({ locale, index }: { locale: Locale; index: string }) {
                       {item.name}
                     </p>
                     {(context || systems.length > 0) && (
-                      <p className="mt-0.5 font-mono text-[11px] leading-relaxed text-subtle">
+                      <p className="mt-0.5 text-sm leading-relaxed text-subtle">
                         {context}
                         {!context &&
                           systems.map((p, j) => (
                             <span key={p.slug}>
                               {j > 0 && ", "}
-                              <Link href={projectPath(locale, p.slug)} className="hover:text-accent">
+                              <Link href={projectPath(locale, p.slug)} className="hover:text-accent-ink underline decoration-line-strong underline-offset-2">
                                 {p.title}
                               </Link>
                             </span>

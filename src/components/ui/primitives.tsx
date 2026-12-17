@@ -5,7 +5,7 @@ export function Container({ children, className = "" }: { children: React.ReactN
   return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
-/** Cabeçalho de painel: "┌─ 02 SISTEMAS ──────── 5 no total" */
+/** Cabeçalho de painel: título em sans, número discreto e meta à direita. */
 export function PanelHeader({
   index,
   title,
@@ -18,13 +18,12 @@ export function PanelHeader({
   id?: string;
 }) {
   return (
-    <div className="flex items-center gap-3 border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] sm:px-5">
-      {index && <span className="text-accent">{index}</span>}
-      <h2 id={id} className="text-fg">
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 pt-5 sm:px-7 sm:pt-7">
+      {index && <span className="text-sm font-semibold text-accent-ink tabular">{index}</span>}
+      <h2 id={id} className="text-xl font-semibold tracking-tight text-fg sm:text-2xl">
         {title}
       </h2>
-      <span aria-hidden className="h-px flex-1 bg-line" />
-      {meta && <span className="text-subtle normal-case tracking-normal">{meta}</span>}
+      {meta && <span className="ml-auto text-sm text-muted">{meta}</span>}
     </div>
   );
 }
@@ -35,7 +34,7 @@ export function Panel({
   meta,
   id,
   className = "",
-  bodyClassName = "p-4 sm:p-6",
+  bodyClassName = "p-5 sm:p-7",
   children,
 }: {
   index?: string;
@@ -55,25 +54,26 @@ export function Panel({
 }
 
 const ledColor: Record<ProjectStatus | "ok", string> = {
-  ok: "bg-accent shadow-[0_0_10px_var(--color-accent)]",
-  production: "bg-accent shadow-[0_0_10px_var(--color-accent)]",
-  side: "bg-amber shadow-[0_0_10px_var(--color-amber)]",
+  ok: "bg-mint",
+  production: "bg-accent",
+  side: "bg-amber",
   archived: "bg-subtle",
 };
 
-export function Led({ status = "ok", live = true }: { status?: ProjectStatus | "ok"; live?: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`inline-block size-1.5 shrink-0 rounded-full ${ledColor[status]} ${live && status !== "archived" ? "led-live" : ""}`}
-    />
-  );
+/** Ponto de status, estático. */
+export function Led({ status = "ok" }: { status?: ProjectStatus | "ok"; live?: boolean }) {
+  return <span aria-hidden className={`inline-block size-1.5 shrink-0 rounded-full ${ledColor[status]}`} />;
 }
 
+const badgeColor: Record<ProjectStatus, string> = {
+  production: "bg-accent-dim text-accent-ink",
+  side: "bg-amber-dim text-amber",
+  archived: "bg-raised text-muted",
+};
+
 export function StatusBadge({ status, label }: { status: ProjectStatus; label: string }) {
-  const color = status === "production" ? "text-accent" : status === "side" ? "text-amber" : "text-subtle";
   return (
-    <span className={`inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] ${color}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${badgeColor[status]}`}>
       <Led status={status} />
       {label}
     </span>
@@ -82,7 +82,7 @@ export function StatusBadge({ status, label }: { status: ProjectStatus; label: s
 
 export function Tag({ children, icon }: { children: React.ReactNode; icon?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 border border-line bg-raised/60 px-2 py-1 font-mono text-[11px] text-muted">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-raised/70 px-2.5 py-1 text-xs text-muted">
       {icon && <TechIcon name={icon} className="size-3.5" />}
       {children}
     </span>
@@ -102,24 +102,23 @@ export function TagList({ items, className = "" }: { items: string[]; className?
   );
 }
 
-/** Stack como pipeline: Next.js → NestJS → PostgreSQL */
+/** Stack resumida: Next.js · NestJS · PostgreSQL */
 export function Pipeline({ items, max = 4 }: { items: string[]; max?: number }) {
   const shown = items.slice(0, max);
   return (
-    <span className="inline-flex flex-wrap items-center font-mono text-xs text-muted">
-      {shown.map((item, i) => (
-        <span key={item} className="inline-flex items-center gap-1">
-          {i > 0 && <span className="px-1 text-subtle">→</span>}
-          <TechIcon name={item} className="size-3" />
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      {shown.map((item) => (
+        <span key={item} className="inline-flex items-center gap-1.5">
+          <TechIcon name={item} className="size-3.5" />
           {item}
         </span>
       ))}
-      {items.length > max && <span className="pl-1.5 text-subtle">+{items.length - max}</span>}
+      {items.length > max && <span className="text-subtle">+{items.length - max}</span>}
     </span>
   );
 }
 
-/** Bloco de número: valor grande + legenda mono. */
+/** Bloco de número: valor grande + legenda. */
 export function Readout({
   value,
   label,
@@ -133,9 +132,9 @@ export function Readout({
 }) {
   return (
     <div className="flex flex-col-reverse gap-1.5">
-      <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">{label}</dt>
+      <dt className="text-sm text-muted">{label}</dt>
       <dd
-        className={`tabular font-mono font-medium leading-none tracking-tight ${accent ? "text-accent glow" : "text-fg"} ${size === "lg" ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}
+        className={`tabular font-semibold leading-none tracking-tight ${accent ? "text-accent-ink" : "text-fg"} ${size === "lg" ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}
       >
         {value}
       </dd>
@@ -144,7 +143,7 @@ export function Readout({
 }
 
 export const buttonPrimary =
-  "inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-bg transition-[filter] hover:brightness-110";
+  "inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-[0_6px_16px_-8px_rgb(242_100_61/0.7)] transition-[background-color,transform] hover:-translate-y-px hover:bg-accent-ink";
 
 export const buttonSecondary =
-  "inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-fg transition-colors hover:border-accent hover:text-accent";
+  "inline-flex items-center gap-2 rounded-full border border-line-strong bg-white px-5 py-2.5 text-sm font-medium text-fg transition-[border-color,color,transform] hover:-translate-y-px hover:border-accent hover:text-accent-ink";

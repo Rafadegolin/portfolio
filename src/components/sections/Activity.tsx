@@ -54,7 +54,7 @@ function Heatmap({ github, locale }: { github: GithubStats; locale: Locale }) {
       height={height}
       role="img"
       aria-label={`${github.total} ${d.github.total}`}
-      className="font-mono"
+      className="font-sans"
     >
       {monthLabels.slice(monthLabels[1] && monthLabels[1].x - monthLabels[0].x < 30 ? 1 : 0).map((m) => (
         <text key={m.x} x={m.x} y={10} fontSize={9} fill="var(--color-subtle)">
@@ -76,7 +76,7 @@ function Heatmap({ github, locale }: { github: GithubStats; locale: Locale }) {
               y={TOP + weekday * (CELL + GAP)}
               width={CELL}
               height={CELL}
-              rx={1.5}
+              rx={2.5}
               fill={LEVEL_FILL[level(day.count)]}
             />
           );
@@ -110,13 +110,13 @@ export function Activity({ locale, index, github }: { locale: Locale; index: str
           href={profile.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 hover:text-accent"
+          className="inline-flex items-center gap-1 hover:text-accent-ink"
         >
           @{github.login} · {d.github.meta}
           <ArrowUpRight className="size-3" aria-hidden />
         </a>
       }
-      bodyClassName="grid grid-cols-1 gap-8 p-4 sm:p-6 lg:grid-cols-[220px_1fr] lg:gap-10"
+      bodyClassName="grid grid-cols-1 gap-8 p-5 sm:p-7 lg:grid-cols-[220px_1fr] lg:gap-10"
     >
       <dl className="grid grid-cols-2 gap-6 lg:grid-cols-1 lg:gap-5">
         {stats.map((s) => (
@@ -129,10 +129,10 @@ export function Activity({ locale, index, github }: { locale: Locale; index: str
             <Heatmap github={github} locale={locale} />
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-end gap-1.5 font-mono text-[10px] text-subtle">
+        <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-subtle">
           {d.github.less}
           {LEVEL_FILL.map((fill) => (
-            <span key={fill} className="inline-block size-2.5 rounded-[2px]" style={{ background: fill }} />
+            <span key={fill} className="inline-block size-2.5 rounded-[3px]" style={{ background: fill }} />
           ))}
           {d.github.more}
         </div>

@@ -20,7 +20,7 @@ export function tldrMetadata(locale: Locale) {
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent print:text-black">{children}</h2>
+    <h2 className="text-sm font-medium text-accent-ink print:text-black">{children}</h2>
   );
 }
 
@@ -54,7 +54,7 @@ export async function TldrPage({ locale }: { locale: Locale }) {
         <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
             href={homePath(locale)}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-accent"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent-ink"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             {d.tldr.full}
@@ -72,7 +72,7 @@ export async function TldrPage({ locale }: { locale: Locale }) {
 
         <article className="panel p-6 sm:p-10 print:border-0 print:p-0 print:before:hidden print:after:hidden">
           <header className="border-b border-line pb-6 print:border-black/20">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">// {d.tldr.title}</p>
+            <p className="text-sm font-medium text-subtle">{d.tldr.title}</p>
             <div className="mt-3 flex items-center gap-5">
               {profile.photo.src && (
                 <Image
@@ -85,20 +85,20 @@ export async function TldrPage({ locale }: { locale: Locale }) {
               )}
               <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{profile.name}</h1>
             </div>
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm text-muted print:text-black/70">
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted print:text-black/70">
               <span className="text-fg print:text-black">{t(profile.role, locale)}</span>
               {t(profile.availability, locale) && (
-                <span className="inline-flex items-center gap-2 text-accent print:text-black">
+                <span className="inline-flex items-center gap-2 text-accent-ink print:text-black">
                   <Led live={false} />
                   {t(profile.availability, locale)}
                 </span>
               )}
               {t(profile.location, locale) && <span>{t(profile.location, locale)}</span>}
             </p>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
               {contacts.map((c) => (
                 <li key={c.href}>
-                  <a href={c.href} className="text-muted hover:text-accent print:text-black">
+                  <a href={c.href} className="text-muted hover:text-accent-ink print:text-black">
                     {c.label}
                   </a>
                 </li>
@@ -114,12 +114,12 @@ export async function TldrPage({ locale }: { locale: Locale }) {
               {highlights.map(({ project, metric, result }) => (
                 <li key={project.slug} className="border border-line p-4 print:border-black/20">
                   {metric && (
-                    <p className="tabular font-mono text-3xl font-medium text-accent print:text-black">
+                    <p className="tabular text-3xl font-semibold text-accent-ink print:text-black">
                       {metric.value}
                       <span className="ml-2 align-middle text-[11px] font-normal text-subtle">{t(metric.label, locale)}</span>
                     </p>
                   )}
-                  <Link href={projectPath(locale, project.slug)} className="mt-2 block font-medium hover:text-accent">
+                  <Link href={projectPath(locale, project.slug)} className="mt-2 block font-medium hover:text-accent-ink">
                     {project.title}
                   </Link>
                   <p className="mt-1 text-sm leading-relaxed text-muted print:text-black/70">{result}</p>
@@ -127,7 +127,7 @@ export async function TldrPage({ locale }: { locale: Locale }) {
               ))}
             </ul>
             {github && (
-              <p className="mt-4 font-mono text-xs text-muted print:text-black/70">
+              <p className="mt-4 text-xs text-muted print:text-black/70">
                 GitHub: <span className="text-fg print:text-black">{format.format(github.total)}</span> {d.github.total} ·{" "}
                 <span className="text-fg print:text-black">{github.activeDays}</span> {d.github.activeDays} (12m)
               </p>
@@ -143,7 +143,7 @@ export async function TldrPage({ locale }: { locale: Locale }) {
                     <p className="font-medium">
                       {t(job.role, locale)} <span className="text-muted">· {job.company}</span>
                     </p>
-                    <p className="font-mono text-xs text-subtle">
+                    <p className="text-xs text-subtle">
                       {formatMonth(job.start, locale)} → {t(job.end, locale)}
                     </p>
                   </li>
@@ -153,7 +153,7 @@ export async function TldrPage({ locale }: { locale: Locale }) {
                   .map((e, i) => (
                     <li key={`e${i}`}>
                       <p className="font-medium">{t(e.course, locale)}</p>
-                      <p className="font-mono text-xs text-subtle">
+                      <p className="text-xs text-subtle">
                         {[e.institution, e.period].filter((v) => v && !v.startsWith("TODO")).join(" · ")}
                       </p>
                     </li>
@@ -162,7 +162,7 @@ export async function TldrPage({ locale }: { locale: Locale }) {
             </section>
             <section>
               <Label>{d.tldr.stack}</Label>
-              <p className="mt-4 font-mono text-sm leading-7 text-muted print:text-black">{stack.join(" · ")}</p>
+              <p className="mt-4 text-sm leading-7 text-muted print:text-black">{stack.join(" · ")}</p>
             </section>
           </div>
         </article>

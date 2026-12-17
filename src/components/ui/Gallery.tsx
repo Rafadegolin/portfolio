@@ -47,7 +47,7 @@ export function Gallery({ images, labels }: { images: GalleryImage[]; labels: La
               </span>
             </button>
             {image.caption && (
-              <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+              <figcaption className="mt-2 text-sm font-medium text-subtle">
                 {image.caption}
               </figcaption>
             )}
@@ -70,7 +70,7 @@ export function Gallery({ images, labels }: { images: GalleryImage[]; labels: La
             <div className="relative h-full max-h-[80dvh] w-full max-w-6xl">
               <Image src={img.src} alt={img.alt} fill sizes="100vw" className="object-contain" />
             </div>
-            <div className="flex w-full max-w-6xl items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            <div className="flex w-full max-w-6xl items-center justify-between gap-4 text-sm font-medium text-muted">
               <span className="tabular">
                 {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
                 {img.caption && <span className="ml-3 text-fg">{img.caption}</span>}
@@ -78,10 +78,10 @@ export function Gallery({ images, labels }: { images: GalleryImage[]; labels: La
               <span className="flex gap-2">
                 {images.length > 1 && (
                   <>
-                    <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="border border-line p-2 hover:border-accent hover:text-accent">
+                    <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="border border-line p-2 hover:border-accent hover:text-accent-ink">
                       <ChevronLeft className="size-4" aria-hidden />
                     </button>
-                    <button type="button" onClick={() => step(1)} aria-label={labels.next} className="border border-line p-2 hover:border-accent hover:text-accent">
+                    <button type="button" onClick={() => step(1)} aria-label={labels.next} className="border border-line p-2 hover:border-accent hover:text-accent-ink">
                       <ChevronRight className="size-4" aria-hidden />
                     </button>
                   </>
@@ -91,7 +91,7 @@ export function Gallery({ images, labels }: { images: GalleryImage[]; labels: La
                   onClick={() => dialog.current?.close()}
                   aria-label={labels.close}
                   autoFocus
-                  className="border border-line p-2 hover:border-accent hover:text-accent"
+                  className="border border-line p-2 hover:border-accent hover:text-accent-ink"
                 >
                   <X className="size-4" aria-hidden />
                 </button>

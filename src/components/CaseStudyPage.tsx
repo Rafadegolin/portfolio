@@ -33,8 +33,8 @@ export function caseStudyMetadata(locale: Locale, slug: string) {
 
 function ReportRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="reveal grid grid-cols-1 gap-3 border-b border-line px-4 py-6 last:border-b-0 sm:px-6 md:grid-cols-[180px_1fr] md:gap-10">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent md:pt-1">{label}</h2>
+    <div className="reveal grid grid-cols-1 gap-3 border-t border-line px-5 py-6 sm:px-7 md:grid-cols-[180px_1fr] md:gap-10">
+      <h2 className="text-sm font-semibold text-accent-ink md:pt-1.5">{label}</h2>
       <div className="max-w-3xl text-lg leading-relaxed text-pretty">{children}</div>
     </div>
   );
@@ -68,18 +68,18 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
       <Nav locale={locale} altHref={projectPath(otherLocale, slug)} />
       <main id="main" className="pt-14">
         <section className="relative overflow-hidden border-b border-line">
-          <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+          <div aria-hidden className="bg-warm pointer-events-none absolute inset-0" />
           <Container className="relative py-12 sm:py-16">
             <Link
               href={`${homePath(locale)}#${SECTION_IDS.systems}`}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-accent"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent-ink"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               {d.caseStudy.back}
             </Link>
 
-            <div className="boot mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
-              <span>// {d.caseStudy.report}</span>
+            <div className="boot mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-subtle">
+              <span className="rounded-full bg-accent-dim px-3 py-1 text-accent-ink">{d.caseStudy.report}</span>
               <StatusBadge status={project.status} label={d.systems.status[project.status]} />
               <span>{t(project.category, locale)}</span>
               {year && <span>{year}</span>}
@@ -104,10 +104,10 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
             </p>
             {context && (
               <p
-                className="boot mt-4 max-w-2xl font-mono text-xs leading-relaxed text-subtle"
+                className="boot mt-4 max-w-2xl text-xs leading-relaxed text-subtle"
                 style={{ "--i": 2 } as React.CSSProperties}
               >
-                <span className="text-accent">{d.caseStudy.context} ·</span> {context}
+                <span className="text-accent-ink">{d.caseStudy.context} ·</span> {context}
               </p>
             )}
             {links.length > 0 && (
@@ -156,11 +156,11 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
             <Panel
               title={d.caseStudy.highlights}
               index={nextIndex()}
-              bodyClassName="grid grid-cols-1 gap-px bg-line md:grid-cols-2 xl:grid-cols-3"
+              bodyClassName="mt-5 grid grid-cols-1 gap-px border-t border-line bg-line md:grid-cols-2 xl:grid-cols-3"
             >
               {highlights.map((h, i) => (
                 <article key={i} className="reveal bg-panel p-5 sm:p-6">
-                  <p className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="grid size-7 place-items-center rounded-full bg-accent-dim text-xs font-semibold text-accent-ink">{i + 1}</p>
                   <h3 className="mt-3 text-lg font-semibold tracking-tight text-pretty">{t(h.title, locale)}</h3>
                   <p className="mt-2 leading-relaxed text-muted text-pretty">{t(h.description, locale)}</p>
                 </article>
@@ -178,9 +178,7 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
                 <ul className="space-y-2.5">
                   {decisions.map((r, i) => (
                     <li key={i} className="grid grid-cols-[1.5rem_1fr]">
-                      <span className="font-mono text-accent" aria-hidden>
-                        →
-                      </span>
+                      <span className="mt-[0.6em] size-1.5 rounded-full bg-accent" aria-hidden />
                       {r}
                     </li>
                   ))}
@@ -193,9 +191,7 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
                 <ul className="space-y-2.5">
                   {results.map((r, i) => (
                     <li key={i} className="grid grid-cols-[1.5rem_1fr]">
-                      <span className="font-mono text-accent" aria-hidden>
-                        +
-                      </span>
+                      <span className="mt-[0.6em] size-1.5 rounded-full bg-accent" aria-hidden />
                       {r}
                     </li>
                   ))}
@@ -210,7 +206,7 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
                 <ol className="space-y-2.5">
                   {timeline.map((m, i) => (
                     <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-3">
-                      <span className="tabular pt-0.5 font-mono text-sm text-subtle">{formatMonth(m.date, locale)}</span>
+                      <span className="tabular pt-0.5 text-sm text-subtle">{formatMonth(m.date, locale)}</span>
                       {t(m.label, locale)}
                     </li>
                   ))}
@@ -219,14 +215,14 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
             )}
             {links.length > 0 && (
               <ReportRow label={d.caseStudy.links}>
-                <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
                   {links.map((l) => (
                     <li key={l.url}>
                       <a
                         href={l.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-fg hover:text-accent"
+                        className="inline-flex items-center gap-1 text-fg hover:text-accent-ink"
                       >
                         {t(l.label, locale)}
                         <ArrowUpRight className="size-3.5" aria-hidden />
@@ -274,13 +270,13 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
               className="panel group flex items-end justify-between gap-6 p-6 transition-colors hover:border-accent sm:p-8"
             >
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">{d.caseStudy.next}</p>
-                <p className="mt-3 text-4xl font-semibold tracking-tight group-hover:text-accent sm:text-6xl">
+                <p className="text-sm font-medium text-subtle">{d.caseStudy.next}</p>
+                <p className="mt-3 text-4xl font-semibold tracking-tight group-hover:text-accent-ink sm:text-6xl">
                   {nextProject.title}
                 </p>
               </div>
               <ArrowRight
-                className="mb-2 size-8 shrink-0 text-subtle transition-transform group-hover:translate-x-1 group-hover:text-accent"
+                className="mb-2 size-8 shrink-0 text-subtle transition-transform group-hover:translate-x-1 group-hover:text-accent-ink"
                 aria-hidden
               />
             </Link>

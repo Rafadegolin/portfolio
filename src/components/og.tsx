@@ -19,28 +19,27 @@ export function renderProjectOgImage(locale: Locale, slug: string) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#07090a",
+          background: "#fbf7f0",
           backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          color: "#e6ebe8",
+            "radial-gradient(circle at 88% 12%, #ffe3d8 0%, rgba(255,227,216,0) 45%), radial-gradient(circle at 4% 96%, #fbedd2 0%, rgba(251,237,210,0) 40%)",
+          color: "#1f1a17",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 24, color: "#3ddc84", fontFamily: "monospace", letterSpacing: 2, textTransform: "uppercase" }}>
-          {`// ${t(project.category, locale)} — ${profile.shortName}`}
+        <div style={{ display: "flex", fontSize: 24, color: "#c2421b", fontWeight: 600 }}>
+          {`${t(project.category, locale)} · ${profile.shortName}`}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", fontSize: 96, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }}>{project.title}</div>
-          <div style={{ display: "flex", fontSize: 32, color: "#8b9894", lineHeight: 1.3, maxWidth: 1000 }}>
+          <div style={{ display: "flex", fontSize: 32, color: "#5e554d", lineHeight: 1.3, maxWidth: 1000 }}>
             {t(project.tagline, locale)}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 56, fontFamily: "monospace" }}>
+        <div style={{ display: "flex", gap: 56 }}>
           {metrics.map((m) => (
             <div key={m.value} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", fontSize: 44, color: "#3ddc84" }}>{m.value}</div>
-              <div style={{ display: "flex", fontSize: 18, color: "#56625f", textTransform: "uppercase", letterSpacing: 2 }}>
+              <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: "#c2421b" }}>{m.value}</div>
+              <div style={{ display: "flex", fontSize: 20, color: "#5e554d" }}>
                 {t(m.label, locale)}
               </div>
             </div>
@@ -64,22 +63,21 @@ export function renderOgImage(locale: Locale) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#07090a",
+          background: "#fbf7f0",
           backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          color: "#e6ebe8",
+            "radial-gradient(circle at 88% 12%, #ffe3d8 0%, rgba(255,227,216,0) 45%), radial-gradient(circle at 4% 96%, #fbedd2 0%, rgba(251,237,210,0) 40%)",
+          color: "#1f1a17",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#3ddc84", fontFamily: "monospace", letterSpacing: 2, textTransform: "uppercase" }}>
-          {`● ${profile.shortName} — ${t(profile.role, locale)}`}
+        <div style={{ display: "flex", fontSize: 28, color: "#c2421b", fontWeight: 600 }}>
+          {`${profile.shortName} · ${t(profile.role, locale)}`}
         </div>
         <div style={{ display: "flex", fontSize: 78, fontWeight: 700, lineHeight: 1.02, letterSpacing: -3 }}>
           {t(profile.headline, locale)}
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#8b9894", fontFamily: "monospace" }}>
-          Next.js → NestJS → PostgreSQL → n8n → AI Agents
+        <div style={{ display: "flex", fontSize: 26, color: "#5e554d" }}>
+          Next.js · NestJS · PostgreSQL · n8n · AI Agents
         </div>
       </div>
     ),

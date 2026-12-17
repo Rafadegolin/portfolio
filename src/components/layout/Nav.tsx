@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getContent, t, type Locale } from "@/content";
 import { getDictionary, homePath, tldrPath } from "@/content/dictionary";
 import { Container } from "@/components/ui/primitives";
-import { Clock } from "@/components/ui/Clock";
 import { MobileMenu } from "./MobileMenu";
 
 export const SECTION_IDS = {
@@ -31,24 +30,25 @@ export function Nav({ locale, altHref }: { locale: Locale; altHref: string }) {
   ).map(([key, label]) => ({ href: `${home}#${SECTION_IDS[key]}`, label }));
 
   return (
-    <header className="no-print fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+    <header className="no-print fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-md">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-accent focus:px-3 focus:py-2 focus:text-bg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
       >
         {d.nav.skip}
       </a>
-      <Container className="flex h-14 items-center gap-6">
-        <Link href={home} className="flex items-baseline gap-2 whitespace-nowrap font-mono text-xs uppercase tracking-[0.16em]">
+      <Container className="flex h-16 items-center gap-6">
+        <Link href={home} className="flex items-center gap-2.5 whitespace-nowrap text-[15px] font-semibold tracking-tight">
+          <span aria-hidden className="grid size-8 place-items-center rounded-full bg-accent text-xs font-bold text-white">{profile.shortName.split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>
           <span className="text-fg">{profile.shortName}</span>
-          <span className="hidden text-subtle 2xl:inline">▸ {t(profile.role, locale)}</span>
+          <span className="hidden font-normal text-muted 2xl:inline">· {t(profile.role, locale)}</span>
         </Link>
 
         <nav aria-label="Principal" className="ml-auto hidden md:block">
-          <ul className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          <ul className="flex items-center gap-1 text-sm font-medium text-muted">
             {items.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-accent">
+                <a href={item.href} className="rounded-full px-3 py-1.5 transition-colors hover:bg-raised hover:text-fg">
                   {item.label}
                 </a>
               </li>
@@ -57,12 +57,9 @@ export function Nav({ locale, altHref }: { locale: Locale; altHref: string }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-3 md:ml-0">
-          <span className="hidden xl:inline">
-            <Clock />
-          </span>
           <Link
             href={tldrPath(locale)}
-            className="hidden whitespace-nowrap border border-accent/40 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-accent transition-colors hover:bg-accent hover:text-bg sm:inline-block"
+            className="hidden whitespace-nowrap rounded-full bg-fg px-4 py-1.5 text-sm font-medium text-bg transition-colors hover:bg-accent hover:text-white sm:inline-block"
           >
             {d.nav.recruiter} · {d.nav.recruiterShort}
           </Link>
@@ -70,7 +67,7 @@ export function Nav({ locale, altHref }: { locale: Locale; altHref: string }) {
             href={altHref}
             hrefLang={locale === "pt" ? "en" : "pt-BR"}
             aria-label={d.nav.switchLangLabel}
-            className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-fg"
+            className="rounded-full px-2 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-fg"
           >
             {locale === "pt" ? "EN" : "PT"}
           </Link>

@@ -90,7 +90,7 @@ export function ArchitectureDiagram({
       role="img"
       aria-label={`${title}: ${description}`}
       data-motion
-      className={`h-auto w-full font-mono ${className}`}
+      className={`h-auto w-full font-sans ${className}`}
       style={{ maxWidth: width * 1.1 }}
     >
       <title>{title}</title>
@@ -98,9 +98,6 @@ export function ArchitectureDiagram({
         <pattern id={`${idPrefix}-dots`} width="16" height="16" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.8" fill="var(--color-line-strong)" />
         </pattern>
-        <filter id={`${idPrefix}-glow`} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="6" />
-        </filter>
       </defs>
 
       <rect width={width} height={height} fill={`url(#${idPrefix}-dots)`} opacity={0.6} />
@@ -156,20 +153,10 @@ export function ArchitectureDiagram({
         const iconY = (NODE_H - ICON_BOX) / 2;
         return (
           <g key={node.id} transform={`translate(${x},${y})`}>
-            {node.kind === "ai" && (
-              <rect
-                width={NODE_W}
-                height={NODE_H}
-                rx={6}
-                fill="var(--color-accent)"
-                opacity={0.22}
-                filter={`url(#${idPrefix}-glow)`}
-              />
-            )}
             <rect
               width={NODE_W}
               height={NODE_H}
-              rx={6}
+              rx={10}
               fill="var(--color-panel)"
               stroke={kindColor}
               strokeOpacity={node.kind === "client" || node.kind === "external" ? 0.35 : 0.55}

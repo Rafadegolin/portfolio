@@ -35,7 +35,7 @@ export function MobileMenu({
         aria-label={open ? closeLabel : openLabel}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="grid size-9 place-items-center text-fg hover:text-accent"
+        className="grid size-9 place-items-center rounded-full text-fg hover:bg-raised"
       >
         {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
       </button>
@@ -43,7 +43,7 @@ export function MobileMenu({
       {open && (
         <nav
           id="mobile-menu"
-          className="fixed inset-x-0 top-14 bottom-0 z-40 border-t border-line bg-bg px-6 py-8"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 border-t border-line bg-bg px-6 py-8"
         >
           <ul className="flex flex-col gap-1">
             {items.map((item) => (
@@ -51,7 +51,7 @@ export function MobileMenu({
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 font-mono text-2xl uppercase tracking-wider text-fg"
+                  className="block rounded-xl px-3 py-3 text-2xl font-semibold tracking-tight text-fg hover:bg-raised"
                 >
                   {item.label}
                 </a>

@@ -13,11 +13,11 @@ function Featured({ project, locale, n }: { project: Project; locale: Locale; n:
   const href = projectPath(locale, project.slug);
 
   return (
-    <article className="reveal border-b border-line last:border-b-0">
-      <div className="grid grid-cols-1 gap-8 p-4 sm:p-6 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:p-8">
+    <article className="reveal border-t border-line">
+      <div className="grid grid-cols-1 gap-8 p-5 sm:p-7 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:p-8">
         <div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
-            <span className="text-muted">{String(n).padStart(2, "0")}</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+            <span className="font-semibold text-subtle tabular">{String(n).padStart(2, "0")}</span>
             <StatusBadge status={project.status} label={d.systems.status[project.status]} />
             <span>{t(project.category, locale)}</span>
             {project.confidential && (
@@ -28,14 +28,14 @@ function Featured({ project, locale, n }: { project: Project; locale: Locale; n:
             )}
           </div>
           <h3 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            <Link href={href} className="transition-colors hover:text-accent">
+            <Link href={href} className="transition-colors hover:text-accent-ink">
               {project.title}
             </Link>
           </h3>
           <p className="mt-3 max-w-xl leading-relaxed text-muted text-pretty">{t(project.tagline, locale)}</p>
           <Link
             href={href}
-            className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-accent hover:underline"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-accent-dim px-4 py-2 text-sm font-medium text-accent-ink transition-colors hover:bg-accent hover:text-white"
           >
             {d.systems.openCase}
             <ArrowUpRight className="size-3.5" aria-hidden />
@@ -59,7 +59,7 @@ function Featured({ project, locale, n }: { project: Project; locale: Locale; n:
           href={href}
           tabIndex={-1}
           aria-hidden
-          className="group relative mx-4 mb-6 block aspect-[16/7] overflow-hidden border border-line bg-raised sm:mx-6 lg:mx-8"
+          className="group relative mx-5 mb-7 block aspect-[16/7] overflow-hidden rounded-2xl border border-line bg-raised sm:mx-7 lg:mx-8"
         >
           <Image
             src={project.cover}
@@ -73,7 +73,7 @@ function Featured({ project, locale, n }: { project: Project; locale: Locale; n:
 
       {project.architecture.nodes.length > 0 && (
         // Diagrama na largura toda; no celular rola na horizontal em vez de encolher.
-        <div className="overflow-x-auto border-t border-line bg-bg/60 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="overflow-x-auto border-t border-line bg-bg/60 px-5 py-6 sm:px-7 lg:px-8">
           <div className="mx-auto min-w-[720px] max-w-5xl">
             <ArchitectureDiagram
               architecture={project.architecture}
@@ -95,23 +95,23 @@ function Row({ project, locale }: { project: Project; locale: Locale }) {
     <li className="border-b border-line last:border-b-0">
       <Link
         href={projectPath(locale, project.slug)}
-        className="group grid grid-cols-1 gap-2 px-4 py-5 transition-colors hover:bg-raised sm:px-6 md:grid-cols-[110px_1fr_auto_auto] md:items-center md:gap-6"
+        className="group grid grid-cols-1 gap-2 px-5 py-5 transition-colors hover:bg-raised/60 sm:px-7 md:grid-cols-[140px_1fr_auto_auto] md:items-center md:gap-6"
       >
         <StatusBadge status={project.status} label={d.systems.status[project.status]} />
         <span>
-          <span className="font-medium group-hover:text-accent">{project.title}</span>
+          <span className="font-medium group-hover:text-accent-ink">{project.title}</span>
           <span className="mt-0.5 block text-sm text-muted">{t(project.tagline, locale)}</span>
         </span>
         <span className="hidden lg:block">
           <Pipeline items={project.stack} max={3} />
         </span>
-        <span className="flex items-center gap-4 font-mono text-xs">
+        <span className="flex items-center gap-4 text-sm">
           {metric && (
             <span className="text-fg">
               {metric.value} <span className="text-subtle">{t(metric.label, locale)}</span>
             </span>
           )}
-          <ArrowUpRight className="size-4 text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden />
+          <ArrowUpRight className="size-4 text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-ink" aria-hidden />
         </span>
       </Link>
     </li>
@@ -134,7 +134,7 @@ export function Systems({ locale, index }: { locale: Locale; index: string }) {
       meta={d.systems.meta(projects.length)}
       bodyClassName=""
     >
-      <p className="max-w-3xl border-b border-line px-4 py-4 text-sm leading-relaxed text-muted sm:px-6">
+      <p className="max-w-3xl px-5 pb-6 pt-2 leading-relaxed text-muted sm:px-7">
         {d.systems.intro}
       </p>
       {featured.map((project, i) => (
@@ -149,8 +149,8 @@ export function Systems({ locale, index }: { locale: Locale; index: string }) {
       )}
       {lab.length > 0 && (
         <div className="border-t border-line">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line bg-bg/60 px-4 py-3 sm:px-6">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber">// {d.systems.lab}</h3>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line bg-amber-dim/50 px-5 py-4 sm:px-7">
+            <h3 className="font-semibold text-amber">{d.systems.lab}</h3>
             <p className="text-sm text-muted">{d.systems.labIntro}</p>
           </div>
           <ul>

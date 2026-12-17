@@ -1,30 +1,35 @@
 @import "tailwindcss";
 
-/* Tema único: "sala de controle". */
+/* Tema único: claro, creme e coral. */
 @theme inline {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-bg: #07090a;
-  --color-panel: #0c0f10;
-  --color-raised: #111617;
-  --color-line: #1c2224;
-  --color-line-strong: #2a3335;
-  --color-fg: #e6ebe8;
-  --color-muted: #8b9894;
-  --color-subtle: #56625f;
-  --color-accent: #3ddc84;
-  --color-accent-dim: #1d6b44;
-  --color-amber: #ffb547;
-  --color-flow: #5ec8f2;
+  --color-bg: #fbf7f0;
+  --color-panel: #ffffff;
+  --color-raised: #f4eee4;
+  --color-line: #ece4d7;
+  --color-line-strong: #dcd1c0;
+  --color-fg: #1f1a17;
+  --color-muted: #5e554d;
+  --color-subtle: #857a6e;
+  /* Coral para fundos e botões; accent-ink para texto (contraste AA). */
+  --color-accent: #f2643d;
+  --color-accent-ink: #c2421b;
+  --color-accent-dim: #ffe3d8;
+  --color-amber: #a86a12;
+  --color-amber-dim: #fbedd2;
+  --color-mint: #1c7650;
+  --color-mint-dim: #dcf3e6;
+  --color-flow: #2f74b5;
   /* Aliases usados pelo admin. */
-  --color-surface: #0c0f10;
-  --color-accent-fg: #07090a;
+  --color-surface: #ffffff;
+  --color-accent-fg: #ffffff;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background-color: var(--color-bg);
     color: var(--color-fg);
     -webkit-text-size-adjust: 100%;
@@ -45,17 +50,18 @@
   }
 
   [id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5rem;
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
+    background-color: var(--color-accent-dim);
+    color: var(--color-fg);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::-webkit-scrollbar {
@@ -73,39 +79,35 @@
 }
 
 @layer components {
-  /* Grade de fundo bem sutil, sem imagem. */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
-    background-size: 48px 48px;
+  /* Manchas de cor quente atrás do hero. */
+  .bg-warm {
+    background:
+      radial-gradient(55% 60% at 88% 18%, #ffe3d8 0%, transparent 70%),
+      radial-gradient(40% 45% at 6% 92%, #fbedd2 0%, transparent 70%);
   }
 
-  /* Painel com marcas de canto. */
+  /* Cartão claro com sombra quente. */
   .panel {
     position: relative;
+    overflow: clip;
     border: 1px solid var(--color-line);
-    background-color: color-mix(in oklab, var(--color-panel) 92%, transparent);
+    border-radius: 1.25rem;
+    background-color: var(--color-panel);
+    box-shadow:
+      0 1px 2px rgb(60 40 20 / 0.04),
+      0 12px 32px -18px rgb(60 40 20 / 0.18);
   }
-  .panel::before,
-  .panel::after {
-    content: "";
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    pointer-events: none;
-    border-color: var(--color-muted);
-    border-style: solid;
-  }
-  .panel::before {
-    top: -1px;
-    left: -1px;
-    border-width: 1px 0 0 1px;
-  }
-  .panel::after {
-    right: -1px;
-    bottom: -1px;
-    border-width: 0 1px 1px 0;
+
+  /* Marca-texto coral atrás de uma palavra. */
+  .highlight {
+    background-image: linear-gradient(
+      transparent 60%,
+      color-mix(in oklab, var(--color-accent) 32%, transparent) 60%,
+      color-mix(in oklab, var(--color-accent) 32%, transparent) 92%,
+      transparent 92%
+    );
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .tabular {
@@ -120,9 +122,6 @@
   .text-pretty {
     text-wrap: pretty;
   }
-  .glow {
-    text-shadow: 0 0 24px color-mix(in oklab, var(--color-accent) 45%, transparent);
-  }
 }
 
 /* ─── Movimento ──────────────────────────────────────────────────────────────
@@ -132,35 +131,11 @@
 @keyframes boot {
   from {
     opacity: 0;
-    transform: translateY(6px);
-    filter: blur(4px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
-  }
-}
-
-@keyframes led {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes caret {
-  50% {
-    opacity: 0;
   }
 }
 
@@ -178,21 +153,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .boot {
     animation: boot 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 110ms);
-  }
-
-  .led-live {
-    animation: led 2.4s ease-in-out infinite;
-  }
-
-  .caret {
-    animation: caret 1s steps(1) infinite;
-  }
-
-  .spin-slow {
-    animation: orbit 60s linear infinite;
-    transform-box: fill-box;
-    transform-origin: center;
+    animation-delay: calc(var(--i, 0) * 100ms);
   }
 
   @supports (animation-timeline: view()) {
@@ -201,13 +162,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
     }
-  }
-
-  [data-paused] .led-live,
-  [data-paused] .caret,
-  [data-paused] .spin-slow,
-  [data-paused].led-live {
-    animation-play-state: paused;
   }
 }
 
@@ -229,8 +183,7 @@
     background: #fff !important;
     color: #000 !important;
   }
-  .panel::before,
-  .panel::after {
-    display: none;
+  .panel {
+    box-shadow: none;
   }
 }

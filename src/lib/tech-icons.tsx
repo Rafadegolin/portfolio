@@ -63,15 +63,15 @@ import type { ArchNode } from "@/content";
 
 type Resolved = { color: string } & ({ brand: SimpleIcon } | { glyph: LucideIcon });
 
-const FG = "#e6ebe8";
-const ACCENT = "#3ddc84";
+const FG = "#1f1a17";
+const ACCENT = "#f2643d";
 
-/** Marcas com cor muito escura (Next.js, Vercel…) ficam claras no fundo escuro. */
+/** Marcas com cor muito clara (amarelos, brancos) ficam escuras no fundo claro. */
 function brandColor(icon: SimpleIcon): string {
   const n = parseInt(icon.hex, 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return luminance < 0.3 ? FG : `#${icon.hex}`;
+  return luminance > 0.82 ? FG : `#${icon.hex}`;
 }
 
 const brand = (icon: SimpleIcon): Resolved => ({ brand: icon, color: brandColor(icon) });
@@ -92,7 +92,7 @@ const RULES: [RegExp, Resolved][] = [
   [/opentelemetry|otel/, brand(siOpentelemetry)],
   [/cloudflare|\br2\b/, brand(siCloudflare)],
   [/\bjava\b/, brand(siOpenjdk)],
-  [/bullmq|fila|queue/, glyph(Workflow, "#5ec8f2")],
+  [/bullmq|fila|queue/, glyph(Workflow, "#2f74b5")],
   [/xterm|terminal|cli\b|pty/, glyph(Code2)],
   [/expo/, brand(siExpo)],
   [/next/, brand(siNextdotjs)],
@@ -116,10 +116,10 @@ const RULES: [RegExp, Resolved][] = [
   [/\bgit\b/, brand(siGit)],
   [/vercel/, brand(siVercel)],
   [/whatsapp/, brand(siWhatsapp)],
-  [/mercado ?livre/, glyph(ShoppingBag, "#ffe600")],
+  [/mercado ?livre/, glyph(ShoppingBag, "#d9a400")],
   [/llm|openai|gpt|\bia\b|\bai\b|agent|preditiv|langchain/, glyph(Sparkles, ACCENT)],
-  [/vs ?code|extens/, glyph(Code2, "#3ea7f0")],
-  [/\bast\b|parser/, glyph(Braces, "#c792ea")],
+  [/vs ?code|extens/, glyph(Code2, "#1f7fc8")],
+  [/\bast\b|parser/, glyph(Braces, "#8b4fc7")],
   [/agenda|calend/, glyph(CalendarDays)],
   [/contrat/, glyph(FileSignature)],
   [/times|equipe|team/, glyph(Users)],
@@ -128,7 +128,7 @@ const RULES: [RegExp, Resolved][] = [
   [/^web$|browser/, glyph(Globe)],
   [/armazenamento|storage/, glyph(HardDrive)],
   [/webhook/, glyph(Webhook)],
-  [/zustand|state/, glyph(Boxes, "#d9a05b")],
+  [/zustand|state/, glyph(Boxes, "#a8692a")],
   [/rest|api/, glyph(Network)],
   [/\bqa\b|dogfood/, glyph(Braces)],
 ];
@@ -136,8 +136,8 @@ const RULES: [RegExp, Resolved][] = [
 const BY_KIND: Record<ArchNode["kind"], Resolved> = {
   client: glyph(User),
   service: glyph(Server),
-  db: glyph(Database, "#ffb547"),
-  queue: glyph(Workflow, "#5ec8f2"),
+  db: glyph(Database, "#b7791f"),
+  queue: glyph(Workflow, "#2f74b5"),
   ai: glyph(Sparkles, ACCENT),
   external: glyph(Globe),
 };

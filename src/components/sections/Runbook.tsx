@@ -18,11 +18,11 @@ export function Runbook({ locale, index }: { locale: Locale; index: string }) {
     <Panel id={SECTION_IDS.runbook} index={index} title={d.runbook.title} meta={d.runbook.meta} className="h-full">
       {visible.length > 0 && (
         <>
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">{d.runbook.principles}</h3>
+          <h3 className="text-sm font-semibold text-accent-ink">{d.runbook.principles}</h3>
           <ol className="mt-4 space-y-5">
             {visible.map((p, i) => (
               <li key={i} className="reveal grid grid-cols-[2.25rem_1fr]">
-                <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="grid size-6 place-items-center rounded-full bg-accent-dim text-xs font-semibold text-accent-ink">{i + 1}</span>
                 <div>
                   <p className="font-medium">{t(p.title, locale)}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted text-pretty">{t(p.description, locale)}</p>
@@ -34,12 +34,12 @@ export function Runbook({ locale, index }: { locale: Locale; index: string }) {
       )}
       {steps.length > 0 && (
         <>
-          <h3 className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">{d.runbook.routine}</h3>
-          <ol className="mt-4 space-y-2.5 font-mono text-[13px]">
+          <h3 className="mt-8 text-sm font-semibold text-accent-ink">{d.runbook.routine}</h3>
+          <ol className="mt-4 space-y-2.5">
             {steps.map((step, i) => (
               <li key={i} className="grid grid-cols-[2.25rem_1fr] text-muted">
-                <span className="text-subtle">{`${i + 1}.`}</span>
-                <span className="font-sans text-sm leading-relaxed text-fg text-pretty">{step}</span>
+                <span className="text-sm text-subtle tabular">{`${i + 1}.`}</span>
+                <span className="text-sm leading-relaxed text-fg text-pretty">{step}</span>
               </li>
             ))}
           </ol>
